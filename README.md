@@ -20,8 +20,8 @@ compressor and the master EQ; then a row of channel strips with light-up knobs
 and faders, one strip per effect (up to 20).
 
 It runs on Linux, Raspberry Pi OS (Trixie) on a Raspberry Pi 5, macOS and
-Windows, and everything it does is also available through a REST API so an
-ESP32 can be turned into a MIDI interface for it later.
+Windows, and everything it does is also available through a REST API. An
+ESP32-S3 MIDI bridge for LCD Wizard is included.
 
 - - -
 ## Built on Minihost
@@ -56,7 +56,7 @@ the **GNU GPL v3 or later** as well (see [LICENSE](LICENSE)).
 - [Recording](#recording)
 - [MIDI controls and MIDI learn](#midi-controls-and-midi-learn)
 - [API](#api)
-- [ESP32 MIDI interface (coming)](#esp32-midi-interface-coming)
+- [LCD Wizard MIDI bridge](#lcd-wizard-midi-bridge)
 - [Project layout](#project-layout)
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
@@ -407,18 +407,30 @@ curl -X POST localhost:5080/api/v1/midi/send -H 'Content-Type: application/json'
 # add a delay and turn up its mix
 curl -X POST localhost:5080/api/v1/chain -H 'Content-Type: application/json' -d '{"type":"delay"}'
 ```
-## ESP32 MIDI interface (coming)
+## LCD Wizard MIDI bridge
 
-The server is ready for an ESP32 that reads a 5-pin DIN MIDI socket and sends
-the messages over Wi-Fi:
+The included [Vundu MIDI Bridge for LCD Wizard](LCD_Wizard_MIDI_Bridge/README.md)
+turns a supported ESP32-S3 board into a MIDI interface. It passes MIDI through
+to a DIN output, sends MIDI to Vundu_MIDI over Wi-Fi, or does both. Optional
+screen controls can show status and change presets.
 
-- **UDP port 5005**: raw MIDI bytes per datagram (e.g. `90 3C 64`), lowest
-  latency.
-- **HTTP** `POST /api/v1/midi/send` with JSON messages.
-- **HTTP** `POST /api/v1/remote/hello` to register the board; it appears in `GET
-  /api/v1/status`.
+You need an LCD Wizard ESP32-S3 board, a MIDI interface PCB with an H11L1
+opto-isolated input and MIDI output, and LCD Wizard's Arduino export. For cable
+connection to the computer, you also need a DIN-to-USB MIDI cable. For Wi-Fi,
+the board and Vundu_MIDI server need network connectivity.
 
-Details and a sketch outline are in [docs/ESP32.md](docs/ESP32.md).
+Enable **My own code: setup and loop hooks** in LCD Wizard, export for Arduino,
+and copy [vundu_midi_bridge.cpp](LCD_Wizard_MIDI_Bridge/vundu_midi_bridge.cpp)
+next to the exported `.ino`. Set `MIDI_RX_PIN` and `MIDI_TX_PIN` for your
+wiring, and set `MIDI_SERVER_HOST` to the server's LAN address for Wi-Fi.
+Build and flash the sketch. Cable is the default route; Wi-Fi uses UDP port
+5005 and the server API on TCP port 5080. Avoid routing both to the same
+Vundu_MIDI server or notes will be duplicated.
+
+See the [bridge guide](LCD_Wizard_MIDI_Bridge/README.md) for wiring, pin
+selection, Wi-Fi, screen controls and troubleshooting. The bridge is MIT
+licensed; its licence notice is in the source file. For the server's ESP32
+interface and sketch outline, see [docs/ESP32.md](docs/ESP32.md).
 
 ## Project layout
 
@@ -439,6 +451,7 @@ Vundu_MIDI/
 │   └── config.py          settings in data/config.json
 ├── web/                   console GUI (HTML, CSS, JavaScript)
 ├── presets/factory/       factory presets
+├── LCD_Wizard_MIDI_Bridge/ ESP32-S3 bridge source and setup guide
 ├── docs/                  API reference and ESP32 notes
 ├── scripts/               installer and systemd service
 ├── tests/                 pytest tests
