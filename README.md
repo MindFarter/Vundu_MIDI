@@ -57,6 +57,7 @@ the **GNU GPL v3 or later** as well (see [LICENSE](LICENSE)).
 - [MIDI controls and MIDI learn](#midi-controls-and-midi-learn)
 - [API](#api)
 - [LCD Wizard MIDI bridge](#lcd-wizard-midi-bridge)
+- [ESP32-S3 MIDI Hub PCB](#esp32-s3-midi-hub-pcb)
 - [Project layout](#project-layout)
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
@@ -432,6 +433,36 @@ selection, Wi-Fi, screen controls and troubleshooting. The bridge is MIT
 licensed; its licence notice is in the source file. For the server's ESP32
 interface and sketch outline, see [docs/ESP32.md](docs/ESP32.md).
 
+### ESP32-S3 MIDI Hub PCB
+
+There is also an open-hardware PCB made for the bridge: the
+**[ESP32-S3 Touch LCD 2 Inch MIDI Hub v1.0](https://oshwlab.com/markus_jidoka/project_zgwpapcz)**
+on OSHWLab. The Waveshare
+[ESP32-S3-Touch-LCD-2](https://lcdwizard.com/boards/waveshare-s3-touch-lcd-2)
+plugs straight onto it on long-pin stacking headers, so there is no loose
+wiring, and the 2" touchscreen becomes the hub's control panel, designed in
+LCD Wizard.
+
+- **MIDI IN:** opto-isolated with a 6N137, on 5-pin DIN or 3.5 mm TRS.
+- **MIDI OUT:** opto-isolated, with its own isolated 5 V supply (B0505S).
+- **MIDI THRU:** a hardware copy of MIDI IN.
+- **Power:** USB-C from the board, DC input, or a Li-ion / Li-Po battery with
+  a fuse and an MT3608 5 V boost converter.
+
+The Gerbers, BOM and pick-and-place files are on the OSHWLab page, ready to
+order from a PCB maker with or without assembly.
+
+| Board pin | PCB use                         | Bridge setting       |
+|-----------|---------------------------------|----------------------|
+| GPIO 18   | MIDI IN                         | `MIDI_RX_PIN 18`     |
+| GPIO 7    | MIDI OUT                        | `MIDI_TX_PIN 7`      |
+| GPIO 14   | 5 V boost converter on (HIGH)   | LCD Wizard **I/O** tab: Digital output, Initial state active |
+
+In LCD Wizard, leave the board's **Camera** switched off on the Hardware tab,
+because GPIO 7 and GPIO 14 are camera lines on this board.
+
+> PCB v1.0 has been simulated but not yet tested on a real board.
+
 ## Project layout
 
 ```
@@ -497,6 +528,8 @@ clear commit messages.
   attribution for Minihost belongs to its developers. Minihost itself builds on 
   [JUCE](https://juce.com), miniaudio, libremidi, nanobind and other projects
   credited in its repository.
+- The **ESP32-S3 MIDI Hub PCB** is open hardware, published on
+  [OSHWLab](https://oshwlab.com/markus_jidoka/project_zgwpapcz).
 - Also used: [Flask](https://flask.palletsprojects.com), 
   [NumPy](https://numpy.org), [SciPy](https://scipy.org), 
   [python-sounddevice](https://python-sounddevice.readthedocs.io) (PortAudio),
