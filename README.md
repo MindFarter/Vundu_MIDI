@@ -415,7 +415,7 @@ turns a supported ESP32-S3 board into a MIDI interface. It passes MIDI through
 to a DIN output, sends MIDI to Vundu_MIDI over Wi-Fi, or does both. Optional
 screen controls can show status and change presets.
 
-You need an LCD Wizard ESP32-S3 board, a MIDI interface PCB with an H11L1
+You need an LCD Wizard ESP32-S3 board, a MIDI interface PCB with an 6N137
 opto-isolated input and MIDI output, and LCD Wizard's Arduino export. For cable
 connection to the computer, you also need a DIN-to-USB MIDI cable. For Wi-Fi,
 the board and Vundu_MIDI server need network connectivity.
