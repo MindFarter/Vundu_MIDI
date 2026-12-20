@@ -530,6 +530,7 @@ clear commit messages.
   credited in its repository.
 - The **ESP32-S3 MIDI Hub PCB** is open hardware, published on
   [OSHWLab](https://oshwlab.com/markus_jidoka/project_zgwpapcz).
+- Open Project on  [LCD Wizard Forum](https://lcdwizard.com/forum/t/60).
 - Also used: [Flask](https://flask.palletsprojects.com), 
   [NumPy](https://numpy.org), [SciPy](https://scipy.org), 
   [python-sounddevice](https://python-sounddevice.readthedocs.io) (PortAudio),
