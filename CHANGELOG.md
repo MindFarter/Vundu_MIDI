@@ -6,6 +6,10 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **3D-printed case for the ESP32-S3 MIDI Hub** in `MIDI_Hub_Case/`: print files, STEP file, BOM,
+  README with pictures and an interactive floorplan. Designed on screen, not printed yet.
+
 ### Planned
 - ESP32 MIDI interface firmware that talks to the server (UDP MIDI + `/api/v1/remote/hello`)
 - Native plugin editor windows

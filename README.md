@@ -58,6 +58,7 @@ the **GNU GPL v3 or later** as well (see [LICENSE](LICENSE)).
 - [API](#api)
 - [LCD Wizard MIDI bridge](#lcd-wizard-midi-bridge)
 - [ESP32-S3 MIDI Hub PCB](#esp32-s3-midi-hub-pcb)
+- [3D-printed case for the MIDI Hub](#3d-printed-case-for-the-midi-hub)
 - [Project layout](#project-layout)
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
@@ -463,6 +464,28 @@ because GPIO 7 and GPIO 14 are camera lines on this board.
 
 > PCB v1.0 has been simulated but not yet tested on a real board.
 
+### 3D-printed case for the MIDI Hub
+
+A desktop case for the MIDI Hub: 83 × 66 mm and 46 mm tall, in walnut and cream
+to match the console. The MIDI and power sockets sit level with the outside,
+the touchscreen is on top, and there is room for an optional battery. It is two
+printed parts and four screws.
+
+> **Status:** designed on screen. Nothing has been printed or tested yet, and
+> two sizes are estimates. The case README lists what to check first.
+
+[![The MIDI Hub case with its main parts named](MIDI_Hub_Case/images/01-overview.png)](MIDI_Hub_Case/README.md)
+
+- [**Case README**](MIDI_Hub_Case/README.md): every part with pictures, why it was designed that way, printing and building.
+- [**Interactive floorplan**](MIDI_Hub_Case/floorplan.html): click any part to see what it does and what it joins to. Open the link, press **Download raw file**, then open the file in a browser. It works offline.
+- [Print files](MIDI_Hub_Case/print-files/): two STL files, and a 3MF plate with both parts.
+- [Bill of materials (BOM)](MIDI_Hub_Case/BOM.csv): everything to print and buy.
+- [STEP assembly](MIDI_Hub_Case/cad/midi-hub-case-assembly.step): the full design for CAD programs.
+
+| | |
+|---|---|
+| ![The boards in the base with the top off](MIDI_Hub_Case/images/02-lid-off.png) | ![Every part pulled apart and numbered](MIDI_Hub_Case/images/09-exploded.png) |
+
 ## Project layout
 
 ```
@@ -483,6 +506,7 @@ Vundu_MIDI/
 ├── web/                   console GUI (HTML, CSS, JavaScript)
 ├── presets/factory/       factory presets
 ├── LCD_Wizard_MIDI_Bridge/ ESP32-S3 bridge source and setup guide
+├── MIDI_Hub_Case/         3D-printed case for the MIDI Hub: print files, BOM, floorplan
 ├── docs/                  API reference and ESP32 notes
 ├── scripts/               installer and systemd service
 ├── tests/                 pytest tests

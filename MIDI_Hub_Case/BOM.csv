@@ -1,0 +1,10 @@
+no,part,made_or_bought,qty,size_or_model,used_for,size_is
+11,Base,Printed,1,"01-base.stl, PETG, about 37 g","Holds the PCB, battery and sockets",Design size
+1,Top shell,Printed,1,"02-top-shell.stl, PETG, about 20 g",Frames the screen and closes the case,Design size
+4 to 7,MIDI Hub PCB v1.0 with its sockets fitted,Bought,1,"81.28 x 45.72 mm, https://oshwlab.com/markus_jidoka/project_zgwpapcz",MIDI and power,PCB layout and maker drawing for the DIN sockets; 3.5 mm jack height is an estimate
+"2, 8",Waveshare ESP32-S3-Touch-LCD-2,Bought,1,"Glass 58.8 x 37.1 mm, board 48.2 x 35 mm",Controller and touchscreen,Maker drawing
+3,"Female pin header, 14-way, 2.54 mm",Bought,2,"About 8.5 mm tall, so the two boards are 11 mm apart",Joins the two boards,"Estimate, measure the gap"
+14,M3 x 10 mm button or pan head screw,Bought,4,Head no wider than 6 mm,Joins the two halves,Design size
+15,Stick-on rubber foot,Bought,4,"10 mm across, about 3 mm thick",Grip,Design size
+9,Protected single-cell LiPo battery (optional),Bought,1,"No bigger than 40 x 30 x 8 mm, 3.7 V, JST-PH 2-pin plug",Running without a lead,Check the part you buy
+10,Hook-and-loop strap (only with a battery),Bought,1,"12 mm wide, about 1 mm thick, about 100 mm long",Holds the battery down,Design size
